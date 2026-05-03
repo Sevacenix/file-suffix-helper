@@ -22,8 +22,8 @@ scripts/build_app.sh
 Expected artifacts:
 
 ```text
-dist/File Suffix Helper.zip
-dist/文件后缀助手.zip
+dist/File-Suffix-Helper-en.zip
+dist/File-Suffix-Helper-zh-CN.zip
 ```
 
 ## 3. Initialize Git Locally
@@ -65,8 +65,8 @@ On GitHub:
 3. Choose **Draft a new release**.
 4. Select tag `v1.0.0`.
 5. Upload:
-   - `dist/File Suffix Helper.zip`
-   - `dist/文件后缀助手.zip`
+   - `dist/File-Suffix-Helper-en.zip`
+   - `dist/File-Suffix-Helper-zh-CN.zip`
 6. Use the release title `File Suffix Helper v1.0.0`.
 
 Suggested release notes:

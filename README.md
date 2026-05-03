@@ -31,8 +31,8 @@ Download the latest release from the GitHub **Releases** page.
 
 Release assets:
 
-- `File Suffix Helper.zip` — English interface.
-- `文件后缀助手.zip` — Chinese interface.
+- `File-Suffix-Helper-en.zip` — English interface.
+- `File-Suffix-Helper-zh-CN.zip` — Chinese interface.
 
 The app is currently unsigned and not notarized. If macOS blocks it after download, right-click the app and choose **Open**.
 
@@ -69,8 +69,8 @@ Generated apps:
 
 Generated release archives:
 
-- `dist/File Suffix Helper.zip`
-- `dist/文件后缀助手.zip`
+- `dist/File-Suffix-Helper-en.zip`
+- `dist/File-Suffix-Helper-zh-CN.zip`
 
 ## Test
 

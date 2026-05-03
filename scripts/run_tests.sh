@@ -8,8 +8,11 @@ TEST_BINARY="$BUILD_DIR/SuffixPolishingCoreTests"
 cd "$ROOT_DIR"
 rm -rf "$BUILD_DIR"
 mkdir -p "$BUILD_DIR"
+export TMPDIR="$BUILD_DIR/tmp"
+mkdir -p "$TMPDIR"
 
 swiftc \
+  -j 1 \
   -Onone \
   -enable-testing \
   -parse-as-library \
@@ -22,6 +25,7 @@ swiftc \
   -o "$BUILD_DIR/libSuffixPolishingCore.a"
 
 swiftc \
+  -j 1 \
   -Onone \
   -I "$BUILD_DIR" \
   -L "$BUILD_DIR" \

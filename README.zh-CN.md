@@ -31,8 +31,8 @@
 
 发布附件：
 
-- `File Suffix Helper.zip`：英文界面。
-- `文件后缀助手.zip`：中文界面。
+- `File-Suffix-Helper-en.zip`：英文界面。
+- `File-Suffix-Helper-zh-CN.zip`：中文界面。
 
 当前 App 没有签名和公证。如果 macOS 拦截下载后的 App，请右键点击 App，然后选择 **打开**。
 
@@ -69,8 +69,8 @@ scripts/build_app.sh zh
 
 生成的发布压缩包：
 
-- `dist/File Suffix Helper.zip`
-- `dist/文件后缀助手.zip`
+- `dist/File-Suffix-Helper-en.zip`
+- `dist/File-Suffix-Helper-zh-CN.zip`
 
 ## 测试
 

@@ -11,8 +11,11 @@ MODE="${1:-all}"
 cd "$ROOT_DIR"
 rm -rf "$BUILD_DIR"
 mkdir -p "$BUILD_DIR" "$DIST_DIR"
+export TMPDIR="$BUILD_DIR/tmp"
+mkdir -p "$TMPDIR"
 
 swiftc \
+  -j 1 \
   -Onone \
   -parse-as-library \
   -emit-module \
@@ -30,13 +33,14 @@ build_bundle() {
   local display_name="$4"
   local region="$5"
   local define_flag="$6"
+  local release_zip_name="$7"
 
   local executable_dir="$BUILD_DIR/$lang"
   local app_dir="$ROOT_DIR/.build/$app_bundle_name.app"
   local contents_dir="$app_dir/Contents"
   local macos_dir="$contents_dir/MacOS"
   local resources_dir="$contents_dir/Resources"
-  local zip_path="$DIST_DIR/$app_bundle_name.zip"
+  local zip_path="$DIST_DIR/$release_zip_name"
 
   rm -rf "$executable_dir" "$app_dir" "$zip_path"
   mkdir -p "$executable_dir" "$macos_dir" "$resources_dir"
@@ -47,6 +51,7 @@ build_bundle() {
   fi
 
   swiftc \
+    -j 1 \
     -Onone \
     "${swift_flags[@]}" \
     -I "$BUILD_DIR" \
@@ -97,14 +102,14 @@ PLIST
 
 case "$MODE" in
   zh)
-    build_bundle "zh" "文件后缀助手" "com.local.SuffixPolishingStudio.zh" "文件后缀助手" "zh_CN" ""
+    build_bundle "zh" "文件后缀助手" "com.local.SuffixPolishingStudio.zh" "文件后缀助手" "zh_CN" "" "File-Suffix-Helper-zh-CN.zip"
     ;;
   en)
-    build_bundle "en" "File Suffix Helper" "com.local.SuffixPolishingStudio.en" "File Suffix Helper" "en" "APP_LANG_EN"
+    build_bundle "en" "File Suffix Helper" "com.local.SuffixPolishingStudio.en" "File Suffix Helper" "en" "APP_LANG_EN" "File-Suffix-Helper-en.zip"
     ;;
   all)
-    build_bundle "zh" "文件后缀助手" "com.local.SuffixPolishingStudio.zh" "文件后缀助手" "zh_CN" ""
-    build_bundle "en" "File Suffix Helper" "com.local.SuffixPolishingStudio.en" "File Suffix Helper" "en" "APP_LANG_EN"
+    build_bundle "zh" "文件后缀助手" "com.local.SuffixPolishingStudio.zh" "文件后缀助手" "zh_CN" "" "File-Suffix-Helper-zh-CN.zip"
+    build_bundle "en" "File Suffix Helper" "com.local.SuffixPolishingStudio.en" "File Suffix Helper" "en" "APP_LANG_EN" "File-Suffix-Helper-en.zip"
     ;;
   *)
     echo "Usage: scripts/build_app.sh [all|zh|en]" >&2

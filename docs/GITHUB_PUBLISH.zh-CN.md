@@ -22,8 +22,8 @@ scripts/build_app.sh
 预期产物：
 
 ```text
-dist/File Suffix Helper.zip
-dist/文件后缀助手.zip
+dist/File-Suffix-Helper-en.zip
+dist/File-Suffix-Helper-zh-CN.zip
 ```
 
 ## 3. 初始化本地 Git 仓库
@@ -65,8 +65,8 @@ git push origin v1.0.0
 3. 点击 **Draft a new release**。
 4. 选择 tag `v1.0.0`。
 5. 上传：
-   - `dist/File Suffix Helper.zip`
-   - `dist/文件后缀助手.zip`
+   - `dist/File-Suffix-Helper-en.zip`
+   - `dist/File-Suffix-Helper-zh-CN.zip`
 6. Release 标题建议使用 `File Suffix Helper v1.0.0`。
 
 建议 Release notes：
